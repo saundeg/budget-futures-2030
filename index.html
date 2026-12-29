@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Futures 2030</title>
+<meta name="claude:search" content="Budget Futures 2030: a step-by-step scenario planning tool for a university senior team facing a budget shortfall. Users set their starting numbers, score six outside pressures such as visa policy and home demand, compare five futures with a simple income and cost model, test savings and growth options against every future, and pick warning signs, ending with a record to copy or download. Styled like a ruled planning wall chart in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#f0ede8);--soft:light-dark(#4a4641,#b9b3ab);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#c9c4bc,#3a3632);--brick:light-dark(#c8371e,#ff6a4d);--green:light-dark(#1d6b4f,#5cc79a);--track:light-dark(#ece9e4,#2e2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
+h3{font-size:20px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+.small{font-size:14px;color:var(--soft)}
+.stepno{font-weight:700;color:var(--brick);margin-bottom:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px max(5vw,16px)}
+nav button{font:inherit;font-weight:700;font-size:16px;color:var(--bg);background:transparent;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);min-height:44px;padding:6px 12px;cursor:pointer;text-align:left}
+nav button b{color:var(--brick)}
+nav button:hover{border-color:var(--bg)}
+nav button[aria-current=page]{background:var(--brick);border-color:var(--brick);color:#fff}
+nav button[aria-current=page] b{color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--brick);border-color:var(--brick);color:#fff}
+.todo{background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--brick);padding:14px 18px;margin:14px 0 20px}
+.todo>b:first-child{display:block;margin-bottom:4px}
+.todo ol{margin:0;padding-left:1.3em}
+.todo li{margin:4px 0}
+.illus{display:inline-block;font-size:14px;font-weight:700;color:var(--brick);border:1px solid var(--brick);padding:1px 8px;margin:4px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.card{display:flex;flex-direction:column;width:100%;background:var(--panel);border:1px solid var(--rule);padding:18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.card:hover{border-color:var(--ink)}
+.card .n{display:block;font-size:34px;font-weight:800;color:var(--brick);line-height:1}
+.card b{display:block;font-size:18px;margin:6px 0 4px}
+.card span{display:block;font-size:15px;color:var(--soft)}
+.card.alt{background:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+/* gap bars */
+.gaps{background:var(--panel);border:1px solid var(--rule);border-top:6px solid var(--brick);padding:18px}
+.gaps h3{margin:0 0 4px;font-size:18px}
+.gr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.gr:last-of-type{border-bottom:0}
+.gr span{font-weight:700;font-size:15px}
+.gr em{font-style:normal;font-weight:800;text-align:right}
+.gr .bar{height:16px;background:var(--track);position:relative}
+.gr .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--brick)}
+.gr .bar i.ok{background:var(--green)}
+.gr .bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gr em.ok{color:var(--green)}
+/* step 1 inputs */
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.mrow label{font-weight:700}
+.mrow label small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.num{display:flex;align-items:center;border:1px solid var(--rule);background:var(--panel)}
+.num b{padding:0 6px 0 10px;color:var(--soft)}
+.num input{font:inherit;font-size:16px;font-weight:700;width:100%;border:0;background:transparent;color:var(--ink);padding:8px 10px 8px 0;min-height:42px;text-align:right}
+.num i{font-style:normal;padding-right:10px;color:var(--soft)}
+.tot{display:flex;justify-content:space-between;font-weight:800;padding:10px 0;border-top:2px solid var(--ink);margin-top:6px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;color:var(--brick)}
+/* factors */
+.grid{background:var(--panel);border:1px solid var(--rule)}
+.grid th,.grid td{padding:10px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+.grid thead th{border-top:0;border-bottom:2px solid var(--ink);vertical-align:bottom;font-size:15px}
+.fd .nm{display:block;font-weight:800;font-size:18px}
+.fd .now{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+.means{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;font-size:15px;margin-top:6px}
+.means span b{color:var(--brick)}
+.dots{display:flex;gap:3px}
+.dots i{width:14px;height:14px;background:var(--track);display:block}
+.dots i.on{background:var(--ink)}
+.dots.red i.on{background:var(--brick)}
+.grid .nowc{background:color-mix(in srgb,var(--brick) 7%,var(--panel))}
+.grid thead small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+/* sliders */
+.sliders{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px}
+.sl{padding:10px 0;border-bottom:1px solid var(--rule)}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.sl input{width:100%;height:32px;accent-color:var(--brick)}
+.sl .fs{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.sl small{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}
+.result{background:var(--panel);border:1px solid var(--rule);border-top:6px solid var(--brick);padding:18px}
+.result .lbl2{font-size:22px;font-weight:800;color:var(--brick);line-height:1.2}
+.near>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0}
+.near .bar{height:14px;background:var(--track)}
+.near .bar i{display:block;height:100%;background:var(--ink)}
+.near .first .bar i{background:var(--brick)}
+.near em{font-style:normal;text-align:right}
+/* futures */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tabs button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+.story{background:var(--panel);border:1px solid var(--rule);border-top:6px solid var(--brick);padding:clamp(16px,3vw,34px);margin-top:-1px}
+.tag{font-size:19px;font-weight:500;color:var(--brick);margin:4px 0 12px}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px}
+.mini>div{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.areas>div{border-top:2px solid var(--ink);padding:10px 0 16px}
+.areas b{display:block;margin-bottom:4px}
+.areas p{font-size:15px;margin:0}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;background:color-mix(in srgb,var(--brick) 7%,var(--panel));border:1px solid var(--rule);padding:16px 18px;margin-top:12px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 5.5em;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.frow em{font-style:normal;text-align:right;color:var(--soft)}
+.frow .num input{padding:6px 8px 6px 0;min-height:40px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 40px}
+.two ul{margin:0;padding-left:1.2em}
+.two li{margin-bottom:6px}
+textarea,input[type=text],input[type=date]{font:inherit;font-size:16px;width:100%;border:1px solid var(--rule);padding:8px 10px;background:var(--panel);color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+label.lb{display:block;font-weight:700;margin:16px 0 6px}
+/* options */
+.test{background:var(--panel);border:1px solid var(--rule)}
+.test th,.test td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:center;vertical-align:middle}
+.test thead th{font-size:14px;line-height:1.25;vertical-align:bottom}
+.test thead small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.test td.o{text-align:left;min-width:15em}
+.test td.o input[type=text]{font-weight:700}
+.test td.o small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.test td.ck input{width:22px;height:22px;accent-color:var(--brick)}
+.test td .num{width:6.6em;margin:0 auto}.test td .num b{padding:0 0 0 6px}.test td .num i{padding-right:6px}
+.test td .num input{text-align:center;padding:6px 4px;min-height:40px}
+.test tfoot td,.test tfoot th{font-weight:800;border-bottom:0}
+.test tfoot tr:last-child td{border-top:2px solid var(--ink)}
+.test th.band5{background:var(--brick);color:#fff;font-size:17px;font-weight:800;padding:10px;border-bottom:0}
+.lo{color:var(--brick)}.hi{color:var(--green)}
+.test .how{display:flex;gap:6px;margin-top:6px;align-items:center}.test .how select{font:inherit;font-size:14px;padding:8px 6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);min-height:40px;flex:1;min-width:0}.test .how .num{width:6.2em;margin:0}.test td.ovc{font-weight:700;font-size:16px;white-space:nowrap}.test thead small.lo{color:var(--brick);font-weight:700}.test thead small.hi{color:var(--green);font-weight:700}.test td.o small.exn{color:var(--soft)}.test td.o small.exn b{color:var(--brick)}.needs{font-size:16px;margin:10px 0;color:var(--ink)}.test td.empty{color:var(--soft);padding:22px;font-size:16px}
+.rm{font:inherit;font-size:14px;font-weight:700;color:var(--brick);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline}
+.verdict{background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--brick);padding:14px 18px;margin:16px 0;font-size:17px}
+.verdict.good{border-left-color:var(--green)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.msg{font-size:15px;color:var(--soft)}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.signs fieldset{border:1px solid var(--rule);background:var(--panel);padding:12px 16px;margin:0}
+.signs legend{font-weight:800;padding:0 4px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brick)}
+.rec{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,3vw,30px)}
+.rec h3{border-top:2px solid var(--ink);padding-top:10px}
+.rec h3:first-child{border:0;padding:0;margin-top:0}
+.rec ul{margin:0;padding-left:1.2em}
+.rec table{font-size:15px}
+.rec td,.rec th{border-bottom:1px solid var(--rule);padding:6px;text-align:left;vertical-align:top}
+.src{margin:0;padding-left:1.2em}.src li{margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:12px 0 18px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.facts b{display:block;font-size:24px;line-height:1.15}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero,.head,.sliders,.money,.fin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{position:static}nav button{font-size:15px;padding:6px 9px}.means,.areas,.two{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5.6em}.long{display:none}}
+@media print{nav,.todo,.row,.navrow,.view:not(#v-record),label.lb,#who{display:none!important}#v-record{display:block!important}body{background:#fff;color:#000}.rec{border:0;padding:0}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .35s ease,left .35s ease}}
+</style>
+</head>
+<body>
+<nav aria-label="Steps"><div class="wrap" id="nav"></div></nav>
+
+<main>
+<section class="band view" id="v-home"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>Budget Futures 2030</h1><p class="stepno" style="margin:6px 0 0">For universities in England</p><p class="small" style="margin:2px 0 0">Version 5.1, 28 December 2026</p>
+   <p class="tag">Test the budget plan against five possible futures before you choose where to save and where to grow.</p>
+   <p>A university can't control visa rules, fee levels or how many students apply. It can choose plans that hold up whichever way those go. This tool helps the executive board and senior finance staff do that, on your own in about 45 minutes or in a workshop of about two hours.</p>
+   <p>The biggest uncertainty is <b>government policy and its effect on international recruitment</b>, so it sits at the centre of every future.</p>
+   <p class="small">You start by entering your own budget plan in step 1. The percentages in each future are best estimates from public sources, and you can change every one. The tool has nothing in it about any one university. It is written for universities in England, because the international student levy and the home fee cap it uses are England's rules.</p>
+   <div class="row"><button class="btn red" data-go="start">Start with step 1</button><button class="btn" data-go="about">How this was made</button></div>
+  </div>
+  <div class="gaps" aria-live="polite"><h3>Budget gap in each future</h3><p class="small" style="margin:0 0 4px"><b>Budget gap</b> = costs minus income in one year, in £ million.</p><p class="small" id="homeSub"></p><div id="homeGaps"></div><p id="blackNote" class="small" style="margin:8px 0 0">The black line marks the budget gap in your budget plan.</p></div>
+ </div>
+ <div class="cards" id="homeCards"></div>
+</div></section>
+
+<section class="band view" id="v-start" hidden><div class="wrap">
+ <p class="stepno">Step 1 of 6</p><h2>Starting point: your budget plan</h2>
+ <div class="todo"><b>What to do</b><ol><li>Fill in every box with the figures from your budget plan for one year, in £ million. Start with the budget gap: costs minus income, before any new savings.</li><li>Then enter the four income lines, the two cost shares and the number of international students.</li><li>Every future in step 4 starts from these numbers. Until every box is filled in, the tool can't show any budget gaps.</li></ol></div>
+ <div class="money">
+  <div>
+   <h3 style="margin-top:0">Budget gap in the budget plan</h3>
+   <div class="mrow"><label for="m-gap">Shortfall in the planning year<small>Costs minus income, before any new savings</small></label><div class="num"><b>£</b><input id="m-gap" inputmode="decimal"><i>m</i></div></div>
+   <h3>Income in the budget plan</h3>
+   <div id="incRows"></div>
+   <div class="tot"><span>Total income</span><span id="incTot"></span></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Costs in the budget plan</h3>
+   <p class="small">Total costs are income plus the shortfall. They're split using the two shares below, staff costs and other running costs. The rest is depreciation and interest. Use the shares from your latest accounts or budget plan, for example for 2025-26.</p>
+   <div id="costRows"></div>
+   <div class="tot"><span>Total costs</span><span id="costTot"></span></div>
+   <h3>International students</h3>
+   <div class="mrow"><label for="m-intl">International students in the budget plan<small>Used to work out the government's levy on each one</small></label><div class="num"><input id="m-intl" inputmode="numeric" style="padding-left:10px"></div></div>
+   <p class="small">From August 2028 the government plans to charge universities £925 a year for each international student, after the first 220. Your budget plan leaves this out; each future adds it. If your budget plan already includes the levy, set it to £0 in each future in step 4.</p>
+  </div>
+ </div>
+ <div class="row"><button class="btn" id="resetMoney">Clear the budget plan</button><span class="msg" id="mmsg" aria-live="polite"></span></div>
+ <div class="navrow"><button class="btn" data-go="home">Back to Overview</button><button class="btn red" data-go="pressures">Next: 2 Pressures</button></div>
+</div></section>
+
+<section class="band view" id="v-pressures" hidden><div class="wrap">
+ <p class="stepno">Step 2 of 6</p><h2>Pressures: six things outside our control</h2>
+ <div class="todo"><b>What to do</b><ol><li>Read each pressure and what a score of 1 and 5 means.</li><li>A score shows how strong a pressure is, not whether it is good news. For visa rules, 5 means very tight, which is bad for income. For demand from students abroad, 5 means high demand, which is good for income.</li><li>The column headed <b>Roughly now</b> is our estimate of where each pressure stands across the UK sector in December 2026, not at any one university. It is based on the public sources listed under <b>How this was made</b>, a button on the Overview page.</li><li>This page is for reading only. You record your own view in step 3.</li></ol></div>
+ <div class="scroll"><table class="grid"><thead><tr><th style="width:44%">Pressure</th></tr></thead><tbody id="fgrid"></tbody></table></div>
+ <div class="navrow"><button class="btn" data-go="start">Back: 1 Starting point</button><button class="btn red" data-go="view">Next: 3 Your view</button></div>
+</div></section>
+
+<section class="band view" id="v-view" hidden><div class="wrap">
+ <p class="stepno">Step 3 of 6</p><h2>Your view: where are things heading?</h2>
+ <div class="todo"><b>What to do</b><ol><li>Move each slider on the scale from 1 to 5 to where you think that pressure will be by 2030.</li><li>The panel shows which future your view is closest to, and the budget gap in that future.</li><li>Board members or senior colleagues can do this alone first, then compare answers. Or work through it together in small groups.</li></ol></div>
+ <div class="sliders"><div id="sliders"></div><div class="result" aria-live="polite" id="near"></div></div>
+ <div class="row"><button class="btn" id="todayBtn">Set sliders to today</button></div>
+ <div class="navrow"><button class="btn" data-go="pressures">Back: 2 Pressures</button><button class="btn red" data-go="futures">Next: 4 Futures</button></div>
+</div></section>
+
+<section class="band view" id="v-futures" hidden><div class="wrap">
+ <p class="stepno">Step 4 of 6</p><h2>Futures: five ways 2030 could look</h2>
+ <div class="todo"><b>What to do</b><ol><li>Read each future and its budget gap.</li><li>Challenge the money assumptions. Change any percentage, and the budget gap in this future changes on the Overview page and in steps 3 and 5.</li><li>Note anything that surprised you, or that the board should discuss, such as a percentage you changed and why.</li></ol></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="story" role="tabpanel" id="story"></div>
+ <div class="navrow"><button class="btn" data-go="view">Back: 3 Your view</button><button class="btn red" data-go="options">Next: 5 Test options</button></div>
+</div></section>
+
+<section class="band view" id="v-options" hidden><div class="wrap">
+ <p class="stepno">Step 5 of 6</p><h2>Test options against every future</h2>
+ <div class="todo"><b>What to do</b><ol><li>The table lists ten suggested options, none ticked. Each says which line of the budget plan it changes and by how much, for example staff costs cut by 5%. The figures are suggestions: change them, or remove any option you don't want.</li><li>To add your own, press <b>Add an option</b>. Name it, then choose which line of the budget plan it changes and by how much. For a saving that doesn't depend on a line of the budget plan, such as renting out a building, choose a fixed £m a year.</li><li>The tool works out how much the option could save or earn a year in each future, in £m, from that future's figures in step 4.</li><li>Tick the options to put in your package. The bottom row shows the budget gap left in each future. A strong package closes the budget gap in most futures and doesn't fail badly in any.</li></ol></div>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+ <div class="scroll"><table class="test"><thead><tr><th colspan="2"></th><th class="band5" colspan="5">Saving or extra income, £ million a year</th><th></th></tr><tr><th>In package</th><th style="text-align:left">Option</th><th>Weakest future</th></tr></thead><tbody id="obody"></tbody><tfoot id="ofoot"></tfoot></table></div>
+ <div class="row"><button class="btn" id="addOpt">Add an option</button><button class="btn" id="resetOpts">Remove all options</button><button class="btn" id="starterOpts">Put back the suggested options</button><span class="msg" id="omsg" aria-live="polite"></span></div>
+ <p class="small" style="margin-top:14px">The £m figures are yearly. Leave out one-off costs, such as severance pay, and one-off cash, such as a building sale. An option that raises international fee income also adds to the levy, and the tool takes that off.</p>
+ <div class="navrow"><button class="btn" data-go="futures">Back: 4 Futures</button><button class="btn red" data-go="signs">Next: 6 Warning signs</button></div>
+</div></section>
+
+<section class="band view" id="v-signs" hidden><div class="wrap">
+ <p class="stepno">Step 6 of 6</p><h2>Warning signs: which future is arriving?</h2>
+ <div class="todo"><b>What to do</b><ol><li>Tick the signs that should be carefully watched for.</li><li>Add your own, and set a date to look at this again.</li></ol></div>
+ <div class="signs" id="signs"></div>
+ <label class="lb" for="review">Review date</label><input type="date" id="review" style="max-width:220px">
+ <div class="navrow"><button class="btn" data-go="options">Back: 5 Test options</button><button class="btn red" data-go="record">Next: My record</button></div>
+</div></section>
+
+<section class="band view" id="v-record" hidden><div class="wrap">
+ <h2>My record</h2>
+ <div class="todo"><b>What to do</b><ol><li>Add your name or group if you like.</li><li>Copy the record into a document or email, or download it as a PDF.</li></ol></div>
+ <label class="lb" for="who">Name or group (optional)</label><input type="text" id="who" style="max-width:420px">
+ <div class="row"><button class="btn red" id="copyRec">Copy my record</button><button class="btn solid" id="pdf" hidden>Download as PDF</button><button class="btn" id="clear">Clear all my work</button><span class="msg" id="rmsg" aria-live="polite"></span></div>
+ <div class="rec" id="rec" style="margin-top:16px"></div>
+ <div class="navrow"><button class="btn" data-go="signs">Back: 6 Warning signs</button><button class="btn" data-go="home">Back to Overview</button></div>
+</div></section>
+
+<section class="band view" id="v-about" hidden><div class="wrap">
+ <h2>How this was made</h2>
+ <p>This tool, Budget Futures 2030, uses a scenario planning method: six pressures outside a university's control, five contrasting futures built from them, and options tested against every future. They were written by Claude from public sources, and are meant to be challenged.</p>
+ <h3>Public facts used</h3>
+ <div class="facts">
+  <div><b>−15.3%</b>Sector international recruitment compared with 2025 (OfS)</div>
+  <div><b>49%</b>Providers modelled by the OfS to be in deficit in 2026-27</div>
+  <div><b>£925</b>International student levy a year per student, after the first 220, from August 2028 (England)</div>
+  <div><b>18 months</b>Graduate visa from January 2027, down from two years</div>
+  <div><b>£9,790</b>Home fee cap in England in 2026-27, rising to £10,050 in 2027-28</div>
+ </div>
+ <h3>Who this tool suits</h3>
+ <p>Any university in England. The international student levy applies only to universities in England, and the home fee cap is England's. A university in Scotland, Wales or Northern Ireland can still use the tool, but should set the levy to £0 in each future in step 4 and change the home fee percentages to fit its own rules.</p>
+ <h3>What is illustrative</h3>
+ <ul>
+  <li>The tool starts with no budget plan: you enter your own in step 1, and every £m figure is worked out from it.</li>
+  <li>Every percentage in the futures is a best estimate for discussion, based on each future's story and informed by public sector figures. Each is a share of your own figure, so a university with little international fee income sees a small £ effect from a large percentage fall. A university that relies heavily on one-year international master's students may expect bigger falls than these, and should change them.</li>
+ </ul>
+ <h3>How the money model works</h3>
+ <p>Each future changes each line of your budget plan by a percentage, then adds the international student levy. International student numbers move with international fee income. The budget gap is costs minus income. A negative budget gap is a surplus.</p>
+ <h3>Sources</h3>
+ <ol class="src">
+  <li><a href="https://www.officeforstudents.org.uk/media/xktfma0w/financial-sustainability-of-higher-education-providers-in-england-december-2026-update.pdf">Office for Students, financial sustainability of providers in England, December 2026 update</a></li>
+  <li><a href="https://www.gov.uk/government/publications/introducing-an-international-student-levy-on-higher-education-providers">GOV.UK, introducing an international student levy on higher education providers</a></li>
+  <li><a href="https://monitor.icef.com/2026/07/england-government-remains-of-the-view-that-the-international-student-levy-should-go-ahead-implementation-planned-for-august-2028/">ICEF Monitor, levy to go ahead from August 2028 (July 2026)</a></li>
+  <li><a href="https://www.gov.uk/government/publications/tuition-fees-and-student-support-2026-to-2027-academic-year/changes-to-tuition-fees-2026-to-2027-academic-year-and-2027-to-2028-academic-year">GOV.UK, changes to tuition fees for 2026-27 and 2027-28</a></li>
+  <li><a href="https://thepienews.com/shorter-graduate-route-from-january-2027-uk-govt-confirms/">The PIE News, shorter graduate route from January 2027</a></li>
+ </ol>
+ <div class="navrow"><button class="btn" data-go="home">Back to Overview</button></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m1=v=>(Math.round(v*10)/10).toFixed(1);
+const gbp=v=>(v<0?'−':'')+'£'+m1(Math.abs(v))+'m';
+
+const F=[
+ {k:'visa',n:'A. How tight UK student visa rules are',l:'Open',h:'Very tight',lo:'A two-year graduate visa, no levy, and a clear message that the UK wants international students.',hi:'Graduate visa cut further or ended, a higher levy, caps on numbers and stricter checks on universities that sponsor students.',now:4,nowT:'Now about 4. The graduate visa drops to 18 months from January 2027, and the £925 levy starts in August 2028.'},
+ {k:'abroad',n:'B. How many students abroad want a UK degree',l:'Few',h:'Many',lo:'Students pick Australia, Europe or Asian hubs, or study at home. Weak currencies make the UK too expensive.',hi:'Strong demand from India, Nigeria, China and new markets. The UK looks good value.',now:2,nowT:'Now about 2. Sector international recruitment is down 15.3% on 2025, and postgraduate down 18.9%.'},
+ {k:'fee',n:'C. How much each home student brings in',l:'Falling',h:'Rising',lo:'The fee cap is frozen while costs rise, or cut for courses judged poor value.',hi:'Fees rise faster than inflation, or the government adds money for teaching.',now:3,nowT:'Now about 3. The cap is £9,790 in 2026-27 and £10,050 in 2027-28, rising about 2.7% a year and tied to quality ratings.'},
+ {k:'home',n:'D. How many UK students choose us',l:'Few',h:'Many',lo:'Fewer applicants, for example as other universities lower entry grades to fill places, and adults are put off by cost.',hi:'Strong local and national demand, and more adult, part-time and apprenticeship students.',now:3,nowT:'Now about 3. Home demand is steady, but competition for students is rising.'},
+ {k:'cost',n:'E. How fast our costs rise',l:'Slowly',h:'Fast',lo:'Low inflation, modest pay deals, steady pension and energy costs.',hi:'High inflation, big pay awards, higher employer pension or tax costs, and costly building repairs.',now:3,nowT:'Now about 3. Employer national insurance went up in 2025. The Teachers\' Pension Scheme employer rate falls from 28.6% to 17.6% from April 2027, which lowers costs for universities in the scheme (OfS, December 2026).'},
+ {k:'ai',n:'F. How fast AI changes teaching and jobs',l:'Slowly',h:'Fast',lo:'AI stays a useful helper. Courses and graduate jobs change slowly.',hi:'AI reshapes what students want to study and which graduate jobs exist.',now:3,nowT:'Now about 3. AI use is spreading fast, but how far it will change courses and graduate jobs is still unclear.'}
+];
+const NOW=F.map(f=>f.now);
+
+/* finance lines: ht home tuition, it intl tuition, gr grants, ot other; sc staff, nc non-pay; lv levy per student */
+const S=[
+ {id:'open',n:'Open Door',tag:'The UK welcomes international students again',v:[1,4,3,3,3,3],
+  p:{ht:2,it:15,gr:2,ot:3,sc:1,nc:1,lv:0},
+  story:'After the next general election, a government focused on growth decides that international students are an export to protect. The graduate visa goes back to two years, the levy is dropped before it starts, and trade deals with India and others make study easier. Recruitment recovers by 2029. Universities that kept their overseas offices and partnerships are first to benefit. The risk is that the board relaxes too soon and old dependence on a few countries returns.',
+  a:{students:'International postgraduate numbers recover towards earlier levels. Home demand is steady.',staff:'Pressure to cut staff eases, but hiring freezes from 2026 to 2028 leave gaps in popular subjects.',estate:'Student housing and teaching space fill up again. Buildings sold in a hurry are missed.',partners:'Overseas partners and agents matter again. Strong links pay off quickly.'},
+  signs:['The government restores a two-year graduate visa or scraps the levy','Trade deals include easier study visas','Study visa applications rise for two quarters running'],
+  qs:['Which savings would we regret if recruitment bounced back?','How do we avoid depending on one or two countries again?','Can we respond fast enough to win students in 2028 and 2029?']},
+ {id:'steady',n:'Steady Squeeze',tag:'Today\'s rules stay, and money stays tight',v:[4,2,3,3,3,3],
+  p:{ht:0,it:-5,gr:0,ot:0,sc:0,nc:0.5,lv:925},
+  story:'Nothing dramatic happens. The 18-month graduate visa and the £925 levy go ahead as planned. International demand drifts slightly below forecasts, as the OfS says it has every year since 2019. Home fees rise with inflation and no more. Costs creep up. The plan\'s gap doesn\'t close by itself, and the levy adds a new cost. This is the future most plans quietly assume, which is why it is worth testing the others.',
+  a:{students:'International numbers a little below plan. Home numbers flat.',staff:'Steady pressure for efficiency. No room for growth without savings elsewhere.',estate:'Space is underused in some buildings. Running costs keep rising.',partners:'Partnerships help at the edges but don\'t change the picture.'},
+  signs:['The levy starts in August 2028 at £925 with no changes','Home Office visa figures stay flat or dip slightly','The fee cap keeps rising with inflation only'],
+  qs:['Is our plan already counting on recruitment we\'re unlikely to get?','How much of the levy can we absorb, and how much should we plan to recover?','What small, safe savings could we start now?']},
+ {id:'closed',n:'Closed Border',tag:'Rules tighten again and international demand falls hard',v:[5,1,2,3,3,3],
+  p:{ht:0,it:-30,gr:-2,ot:-5,sc:1,nc:1,lv:1500},
+  story:'Net migration stays politically hot. The government tightens again: the levy rises, the graduate visa is cut further, and universities face stricter rules on how many sponsored students may drop out or be refused visas. Students from South Asia and Africa, among the UK\'s biggest overseas markets, go elsewhere. The international share of postgraduates keeps falling. Universities that depend on one-year master\'s courses are hit hardest. Teaching overseas through partners, which the levy doesn\'t cover, becomes more attractive.',
+  a:{students:'International postgraduate numbers fall by a third or more. Courses that rely on them may not be viable.',staff:'Deep savings needed in areas that taught international students.',estate:'Student housing and teaching space empty. Selling or letting space becomes realistic.',partners:'Teaching overseas through partners and online courses become the main way to reach international students.'},
+  signs:['The government proposes caps on student numbers or a higher levy','Tougher rules for sponsoring universities put more of them on action plans','Visa applications from top countries fall more than 15% a year'],
+  qs:['Which courses depend on international students, and what is our plan for each?','How fast could we grow teaching overseas through partners?','Do we have enough cash to get through two bad years while we change?']},
+ {id:'home',n:'Home Grown',tag:'International recruitment shrinks, but UK demand grows',v:[4,2,4,5,3,3],
+  p:{ht:8,it:-15,gr:3,ot:2,sc:3,nc:2,lv:925},
+  story:'International recruitment stays weak, but the UK side improves. More 18-year-olds apply, adults use the Lifelong Learning Entitlement to study part-time, degree apprenticeships grow, and the fee cap keeps rising. Universities with growing local populations, strong links to employers or a good record on widening access grow home numbers most. The cost is that teaching more home students needs more staff and space, so the gain is smaller than the extra fees suggest.',
+  a:{students:'More home students, more part-time and adult learners. Fewer international postgraduates.',staff:'More teaching staff needed in growing subjects, even while saving elsewhere.',estate:'Space is reused for home students and flexible learning.',partners:'Links with local employers and colleges matter more than overseas agents.'},
+  signs:['UCAS applications from your region rise','Strong take-up of the Lifelong Learning Entitlement from 2027','The fee cap rises faster than inflation or maintenance grants widen access'],
+  qs:['Which subjects could grow with home students, and what would that cost?','Are we ready to teach part-time and adult learners at scale?','How do we keep quality up while growing numbers?']},
+ {id:'storm',n:'Perfect Storm',tag:'Everything goes wrong at once',v:[5,1,1,2,5,5],
+  p:{ht:-5,it:-35,gr:-5,ot:-8,sc:4,nc:4,lv:1500},
+  story:'This is the stress test. Visa rules tighten and the levy rises. Home fees are frozen while inflation returns and pay awards are large. Home applicants fall as other universities lower their entry grades. AI changes which courses students want faster than the university can adapt. A university fails or merges in a hurry, and lenders and the regulator get nervous about the whole sector. Few universities could survive this without big structural change.',
+  a:{students:'Fewer students of every kind. Some subjects can no longer run.',staff:'Large-scale restructuring. Morale and reputation at risk.',estate:'Major sales or lettings. Building projects stopped.',partners:'Mergers or shared services with another university move from idea to necessity.'},
+  signs:['More than half of universities forecast deficits','A university fails or merges in a hurry','Inflation goes back above 4% and pay awards follow'],
+  qs:['How much cash do we have, and how long would it last?','What would we do if we had to find this gap in two years?','Who would we approach about merging or sharing services, and when?']}
+];
+const AREAS=[['students','Students and courses'],['staff','Staff'],['estate','Buildings and estate'],['partners','Partners and new markets']];
+const PL=[['ht','Home tuition fees','inc'],['it','International tuition fees','inc'],['gr','Grants and research','inc'],['ot','Other income','inc'],['sc','Staff costs','cost'],['nc','Other running costs','cost']];
+
+const MONEY0={gap:null,ht:null,it:null,gr:null,ot:null,sh:null,nh:null,intl:null};
+const EXMONEY={gap:7.5,ht:130,it:70,gr:21,ot:39,sh:58,nh:33,intl:4000};
+const ready=()=>Object.keys(MONEY0).every(k=>typeof st.money[k]==='number'&&isFinite(st.money[k]));
+const NEED='Fill in your budget plan in step 1 first.';
+const INC=[['ht','Home tuition fees','UK undergraduates and postgraduates'],['it','International tuition fees','Students paying overseas fees'],['gr','Grants and research','Office for Students grants and research income'],['ot','Other income','Housing, commercial, investment income and donations']];
+const OPT0=[
+ {n:'Voluntary severance',k:'sc',p:5,note:'One-off cost of about a year\'s savings. Risk to teaching quality and workload.'},
+ {n:'Close or merge courses with low recruitment',k:'sc',p:2,note:'Takes two to three years as students finish.'},
+ {n:'Cut non-pay spending: buying, energy, IT contracts',k:'nc',p:3.5,note:'Easier if past savings have left room. Hard to repeat year after year.'},
+ {n:'Sell or let surplus buildings',k:'fx',p:2.5,note:'Yearly figure is lower running costs and rent. A sale also brings one-off cash.'},
+ {n:'Recruit students from new countries',k:'it',p:5,note:'Needs upfront spending on marketing and agents. Depends heavily on visa rules.'},
+ {n:'Teach overseas through partners',k:'fx',p:2.5,note:'The levy doesn\'t apply to students taught outside the UK. Reputation risk if quality slips.'},
+ {n:'Grow UK adult, part-time and apprenticeship students',k:'ht',p:2,note:'Needs flexible timetables and new course formats.'},
+ {n:'Grow short courses and professional training',k:'ot',p:3,note:'Works best where short courses already sell well.'},
+ {n:'Share services with another university',k:'nc',p:2.5,note:'Takes two years or more. Savings grow over time.'},
+ {n:'Delay the building programme',k:'fx',p:1,note:'Saves interest and running costs, and keeps cash. Buildings may age.'}
+];
+const starters=()=>OPT0.map(o=>({...o,on:false,ex:true}));
+const isStarter=o=>o.ex&&!o.on&&OPT0.some(x=>x.n===o.n&&x.k===o.k&&+x.p===+o.p);
+const OL=[['sc','Cut staff costs by','%'],['nc','Cut other running costs by','%'],['ht','Raise home tuition fee income by','%'],['it','Raise international fee income by','%'],['gr','Raise grants and research income by','%'],['ot','Raise other income by','%'],['fx','A fixed amount a year','£m']];
+function ov(o){return S.map((s,i)=>{const p=+o.p||0;if(o.k==='fx')return p;const c=calc(i);
+ if(o.k==='sc'||o.k==='nc')return c.cost[o.k]*p/100;
+ if(o.k==='it'){const a=st.assume[i],lv=+a.lv||0,extra=c.students*p/100,lev=(Math.max(0,c.students+extra-220)-Math.max(0,c.students-220))*lv/1e6;return c.inc.it*p/100-lev}
+ return c.inc[o.k]*p/100})}
+
+/* state */
+const KEY='bf-generic-v1',OLDKEY='bf-generic-none';
+function fresh(){return{v4:1,v5:1,money:{...MONEY0},assume:S.map(s=>({...s.p})),opts:starters(),view:[...NOW],notes:{},signs:[],own:{},review:'',who:'',tab:0}}
+let st=fresh();
+function upgrade(o){if(o.v4)return o;o.v4=1;
+ if(o.money&&Object.keys(EXMONEY).every(k=>+o.money[k]===EXMONEY[k]))o.money={...MONEY0};
+ o.opts=(o.opts||[]).filter(x=>!isStarter(x)).map(x=>{const y={...x};delete y.ex;return y});delete o.sv;return o}
+function upgrade5(o){if(o.v5)return o;o.v5=1;const have=new Set((o.opts||[]).map(x=>x.n));o.opts=[...starters().filter(x=>!have.has(x.n)),...(o.opts||[])];return o}
+try{let raw=localStorage.getItem(KEY);if(!raw)raw=localStorage.getItem(OLDKEY);if(raw){const o=upgrade5(upgrade(JSON.parse(raw)));st={...st,...o,money:{...MONEY0,...o.money}};save()}}catch(e){}
+const hot=window.claude&&window.claude.hot;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+if(hot&&hot.snapshot)hot.snapshot(()=>st);
+
+/* model */
+function base(){const m=st.money,inc=m.ht+m.it+m.gr+m.ot,cost=inc+m.gap,dep=Math.max(0,100-m.sh-m.nh);return{inc,cost,sc:cost*m.sh/100,nc:cost*m.nh/100,dp:cost*dep/100,dep}}
+function calc(i){const m=st.money,a=st.assume[i],b=base(),f=k=>1+(+a[k]||0)/100;
+ const inc={ht:m.ht*f('ht'),it:m.it*f('it'),gr:m.gr*f('gr'),ot:m.ot*f('ot')};
+ const students=m.intl*f('it'),levy=Math.max(0,students-220)*(+a.lv||0)/1e6;
+ const cost={sc:b.sc*f('sc'),nc:b.nc*f('nc'),dp:b.dp,lv:levy};
+ const ti=inc.ht+inc.it+inc.gr+inc.ot,tc=cost.sc+cost.nc+cost.dp+cost.lv;
+ return{inc,cost,ti,tc,gap:tc-ti,students}}
+const gaps=()=>S.map((s,i)=>calc(i).gap);
+function pack(){const on=st.opts.filter(o=>o.on).map(ov);return S.map((s,i)=>on.reduce((t,v)=>t+v[i],0))}
+
+function gapBars(el,vals,line,labels){
+ const mx=Math.max(1,line||0,...vals.map(Math.abs));
+ el.innerHTML=vals.map((g,i)=>{const w=Math.abs(g)/mx*100;return`<div class="gr"><span>${labels?labels[i]:S[i].n}</span><div class="bar"><i class="${g<=0?'ok':''}" style="width:${w}%"></i>${line!=null?`<s style="left:calc(${Math.min(100,line/mx*100)}% - 1px)"></s>`:''}</div><em class="${g<=0?'ok':''}">${g<=0?'+'+gbp(-g).replace('−','')+' surplus':gbp(g)}</em></div>`}).join('');
+}
+
+/* nav and views */
+const VIEWS=[['home','','Overview'],['start','1','Starting point'],['pressures','2','Pressures'],['view','3','Your view'],['futures','4','Futures'],['options','5','Test options'],['signs','6','Warning signs'],['record','','My record']];
+$('nav').innerHTML=VIEWS.map(([id,n,t])=>`<button data-go="${id}">${n?`<b>${n}</b> `:''}${t}</button>`).join('');
+function go(id,quiet){
+ if(!$('v-'+id))id='home';
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
+ document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(id==='record')drawRecord();
+ if(id==='home')drawHome();
+ if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+ if(!quiet)window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go)}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)||'home',true));
+
+/* home */
+$('homeCards').innerHTML=[['start','1','Starting point','Enter the budget gap in your budget plan'],['pressures','2','Pressures','Six things outside our control'],['view','3','Your view','Where you think things are heading'],['futures','4','Futures','Five ways 2030 could look'],['options','5','Test options','Which package holds up'],['signs','6','Warning signs','What to watch and when to review']].map(([g,n,t,s])=>`<button class="card" data-go="${g}"><span class="n">${n}</span><b>${t}</b><span>${s}</span></button>`).join('');
+function drawHome(){$('blackNote').hidden=!ready();if(!ready()){$('homeSub').textContent='';$('homeGaps').innerHTML=`<p class="needs">${NEED} Then this panel shows the budget gap in each of the five futures. <button class="rm" data-go="start">Go to step 1</button></p>`;return}
+ $('homeSub').textContent=`Starting from your budget plan, which has a budget gap of ${gbp(st.money.gap)} before any new savings.`;gapBars($('homeGaps'),gaps(),st.money.gap)}
+
+/* step 1 */
+$('incRows').innerHTML=INC.map(([k,t,s])=>`<div class="mrow"><label for="m-${k}">${t}<small>${s}</small></label><div class="num"><b>£</b><input id="m-${k}" data-m="${k}" inputmode="decimal"><i>m</i></div></div>`).join('');
+$('costRows').innerHTML=[['sh','Staff costs share'],['nh','Other running costs share']].map(([k,t])=>`<div class="mrow"><label for="m-${k}">${t}</label><div class="num"><input id="m-${k}" data-m="${k}" inputmode="decimal" style="padding-left:10px"><i>%</i></div></div>`).join('')+'<div class="mrow"><span style="font-weight:700">Depreciation and interest share</span><span id="depShare" style="text-align:right;font-weight:700"></span></div><div id="costSplit" class="small" style="margin-top:8px"></div>';
+$('m-gap').dataset.m='gap';$('m-intl').dataset.m='intl';
+function fillMoney(){Object.keys(MONEY0).forEach(k=>{const el=$('m-'+k);if(el)el.value=st.money[k]==null?'':st.money[k]});drawMoney()}
+function drawMoney(){const b=base(),m=st.money,has=k=>typeof m[k]==='number';$('incTot').textContent=['ht','it','gr','ot'].every(has)?gbp(b.inc):'—';$('costTot').textContent=['ht','it','gr','ot','gap'].every(has)?gbp(b.cost):'—';$('depShare').textContent=has('sh')&&has('nh')?b.dep+'%':'—';
+ $('costSplit').textContent=ready()?`Staff ${gbp(b.sc)}, other running costs ${gbp(b.nc)}, depreciation and interest ${gbp(b.dp)}.`:'';
+ $('mmsg').textContent=st.money.sh+st.money.nh>100?'The two shares add up to more than 100%. Lower one of them.':''}
+document.getElementById('v-start').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;const v=parseFloat(e.target.value);if(e.target.value.trim()==='')st.money[k]=null;else if(isNaN(v))return;else st.money[k]=v;save();drawMoney();drawAll()});
+$('resetMoney').onclick=()=>{st.money={...MONEY0};save();fillMoney();drawAll();$('mmsg').textContent='The budget plan is cleared.'};
+
+/* step 2 */
+document.querySelector('#v-pressures thead tr').innerHTML='<th style="width:40%">Pressure</th><th class="nowc">Roughly now<small>UK sector, Dec 2026</small></th>'+S.map(s=>`<th>${s.n}</th>`).join('');
+$('fgrid').innerHTML=F.map((f,r)=>`<tr class="fd"><th scope="row" style="font-weight:400"><span class="nm">${f.n}</span><div class="means"><span><b>1</b> ${f.l}: ${f.lo}</span><span><b>5</b> ${f.h}: ${f.hi}</span></div><span class="now">${f.nowT.replace(/^(Now about \d)/,'<b>$1</b>')}</span></th><td class="nowc"><div class="dots red" aria-label="Roughly now ${f.now} out of 5">${[1,2,3,4,5].map(x=>`<i class="${x<=f.now?'on':''}"></i>`).join('')}</div><span class="small">${f.now}</span></td>${S.map(s=>`<td><div class="dots" aria-label="Score ${s.v[r]} out of 5">${[1,2,3,4,5].map(x=>`<i class="${x<=s.v[r]?'on':''}"></i>`).join('')}</div><span class="small">${s.v[r]}</span></td>`).join('')}</tr>`).join('');
+
+/* step 3 */
+$('sliders').innerHTML=F.map((f,r)=>`<div class="sl"><label for="sl${r}"><span>${f.n}</span><output id="o${r}"></output></label><input type="range" min="1" max="5" step="1" id="sl${r}" data-r="${r}"><small><span>1 ${f.l}</span><span>5 ${f.h}</span></small><span class="fs">Futures: ${S.map(s=>`${s.n} ${s.v[r]}`).join(' · ')}</span></div>`).join('');
+function ranked(){const v=st.view;return S.map((s,i)=>{const d=Math.sqrt(s.v.reduce((t,x,j)=>t+(x-v[j])**2,0));return{s,i,d,c:Math.max(0,Math.round(100-d*20))}}).sort((a,b)=>a.d-b.d)}
+function drawNear(){F.forEach((f,r)=>{$('sl'+r).value=st.view[r];$('o'+r).textContent=st.view[r]});const rk=ranked(),g=calc(rk[0].i).gap;
+ $('near').innerHTML=`<div class="small">Your view is closest to</div><div class="lbl2">${rk[0].s.n}</div><p style="margin:4px 0 10px">${rk[0].s.tag}. ${ready()?`Budget gap in this future: <b>${g<=0?gbp(-g)+' surplus':gbp(g)}</b>.`:'Fill in step 1 to see the budget gap in this future.'}</p><div class="near">${rk.map((x,j)=>`<div class="${j?'':'first'}"><span>${x.s.n}</span><div class="bar"><i style="width:${x.c}%"></i></div><em>${x.c}%</em></div>`).join('')}</div><p class="small" style="margin:8px 0 0">Percentages show how close your view is to each future. The line under each slider shows each future's score, so you can see what to move.</p><button class="btn red" id="readBtn" style="margin-top:12px">Read this future</button>`;$('readBtn').onclick=()=>{st.tab=rk[0].i;save();drawTabs();drawStory();go('futures')}}
+$('sliders').addEventListener('input',e=>{const r=e.target.dataset.r;if(r==null)return;st.view[r]=+e.target.value;save();drawNear();drawTabs()});
+$('todayBtn').onclick=()=>{st.view=[...NOW];save();drawNear();drawTabs()};
+
+/* step 4 */
+function drawTabs(){const rk=ranked(),near=rk[0].i,far=rk[rk.length-1].i;$('tabs').innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===st.tab}" data-t="${i}">${s.n}${i===near?' (closest to your view)':i===far?' (furthest from your view)':''}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.tab=+b.dataset.t;save();drawTabs();drawStory()});
+function drawStory(){const i=st.tab,s=S[i],c=calc(i),a=st.assume[i],m=st.money,b=base();
+ const amt={ht:m.ht,it:m.it,gr:m.gr,ot:m.ot,sc:b.sc,nc:b.nc};const val={ht:c.inc.ht,it:c.inc.it,gr:c.inc.gr,ot:c.inc.ot,sc:c.cost.sc,nc:c.cost.nc};
+ $('story').innerHTML=`<div class="head"><div><h3 style="margin-top:0;font-size:28px">${s.n}</h3><p class="tag">${s.tag}</p><p>${s.story}</p></div>
+ <div><div style="font-size:20px;font-weight:800">Budget gap in this future</div><div class="big" id="sgap"></div><p class="small" id="sgapsub"></p><div class="mini">${F.map((f,r)=>`<div><span>${f.n}</span><div class="dots">${[1,2,3,4,5].map(x=>`<i class="${x<=s.v[r]?'on':''}"></i>`).join('')}</div></div>`).join('')}</div></div></div>
+ <h3>The money in this future</h3><p class="small">Change any percentage to test a different assumption. The percentages are best estimates.</p>
+ <div class="fin"><div>${PL.slice(0,4).map(([k,t])=>frow(k,t,a[k],val[k])).join('')}</div><div>${PL.slice(4).map(([k,t])=>frow(k,t,a[k],val[k])).join('')}
+ <div class="frow"><label for="a-lv">Levy per international student</label><div class="num"><b>£</b><input id="a-lv" data-a="lv" inputmode="numeric" value="${a.lv}"></div><em id="v-lv">${ready()?gbp(c.cost.lv):'—'}</em></div>
+ <p class="small" style="margin:8px 0 0" id="studs"></p><p class="small" style="margin:4px 0 0">Depreciation and interest stay as in your budget plan.</p><button class="rm" id="resetA">Put back this future's suggested figures</button></div></div>
+ <h3>Impacts on the university</h3><div class="areas">${AREAS.map(([k,t])=>`<div><b>${t}</b><p>${s.a[k]}</p></div>`).join('')}</div>
+ <div class="two"><div><h3>Warning signs</h3><ul>${s.signs.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Questions for the board</h3><ul>${s.qs.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <label class="lb" for="note">Your notes on ${s.n}</label><textarea id="note"></textarea>`;
+ $('note').value=st.notes[s.id]||'';drawStoryNums();}
+function frow(k,t,p,v){return`<div class="frow"><label for="a-${k}">${t}</label><div class="num"><input id="a-${k}" data-a="${k}" inputmode="decimal" value="${p}" style="padding-left:10px"><i>%</i></div><em id="v-${k}">${ready()?gbp(v):'—'}</em></div>`}
+function drawStoryNums(){const i=st.tab,c=calc(i);const g=c.gap;if(!ready()){$('sgap').textContent='—';$('sgap').style.color='';$('sgapsub').textContent=NEED+' Then the tool works out the money in this future.';$('studs').textContent='';['ht','it','gr','ot','sc','nc','lv'].forEach(k=>{const el=$('v-'+k);if(el)el.textContent='—'});return}$('sgap').textContent=g<=0?gbp(-g)+' surplus':gbp(g);$('sgap').style.color=g<=0?'var(--green)':'';
+ $('sgapsub').textContent=`Income ${gbp(c.ti)}, costs ${gbp(c.tc)}. Your budget plan's budget gap is ${gbp(st.money.gap)}.`;
+ const val={ht:c.inc.ht,it:c.inc.it,gr:c.inc.gr,ot:c.inc.ot,sc:c.cost.sc,nc:c.cost.nc,lv:c.cost.lv};Object.keys(val).forEach(k=>{const el=$('v-'+k);if(el)el.textContent=gbp(val[k])});
+ $('studs').textContent=`About ${Math.round(c.students).toLocaleString('en-GB')} international students. The first 220 are free of the levy. Percentages show the change from your budget plan.`}
+$('story').addEventListener('input',e=>{if(e.target.id==='note'){st.notes[S[st.tab].id]=e.target.value;save();return}const k=e.target.dataset.a;if(!k)return;const v=parseFloat(e.target.value);st.assume[st.tab][k]=isNaN(v)?0:v;save();drawStoryNums();drawOpts()});
+$('story').addEventListener('click',e=>{if(e.target.id==='resetA'){st.assume[st.tab]={...S[st.tab].p};save();drawStory();drawOpts()}});
+
+/* step 5 */
+document.querySelector('#v-options thead tr:last-child').innerHTML='<th>In package</th><th style="text-align:left">Option</th>'+S.map((s,i)=>`<th>${s.n}<small id="og${i}"></small></th>`).join('')+'<th>Weakest future</th>';
+document.querySelector('#v-options .band5').colSpan=S.length;
+function weakest(v){let lo=Infinity,w=0;v.forEach((x,i)=>{if(x<lo-1e-9){lo=x;w=i}});return{w,lo}}
+function drawOpts(){
+ $('obody').innerHTML=st.opts.length?st.opts.map((o,j)=>{const u=(OL.find(x=>x[0]===o.k)||OL[0])[2];return`<tr><td class="ck" data-l="In package"><input type="checkbox" id="on${j}" data-j="${j}" data-f="on" ${o.on?'checked':''} aria-label="Include in package"></td><td class="o"><input type="text" id="on-${j}" data-j="${j}" data-f="n" value="${esc(o.n)}" placeholder="Name of the option" aria-label="Option name"><div class="how"><select data-j="${j}" data-f="k" aria-label="What the option changes">${OL.map(x=>`<option value="${x[0]}" ${x[0]===o.k?'selected':''}>${x[1]}</option>`).join('')}</select><div class="num"><b>${u==='£m'?'£':''}</b><input data-j="${j}" data-f="p" inputmode="decimal" value="${o.p}" aria-label="Amount"><i>${u==='£m'?'m':'%'}</i></div></div>${o.ex?`<small class="exn"><b>Suggested option.</b> Tick it to use it, change the figure, or remove it. ${esc(o.note||'')}</small>`:''}<button class="rm" data-del="${j}">Remove</button></td>${S.map((s,i)=>`<td data-l="${s.n}" class="ovc" id="ov${j}-${i}"></td>`).join('')}<td class="lo" id="wk${j}"></td></tr>`}).join(''):`<tr><td colspan="${S.length+3}" class="empty">No options yet. Press <b>Add an option</b> below, or <b>Put back the suggested options</b>.</td></tr>`;
+ drawFoot();}
+function drawFoot(){if(!ready()){S.forEach((s,i)=>{const e=$('og'+i);e.textContent='Fill in step 1';e.className=''});st.opts.forEach((o,j)=>{S.forEach((s,i)=>{const e=$(`ov${j}-${i}`);if(e)e.textContent='—'});const w=$('wk'+j);if(w)w.textContent=''});$('ofoot').innerHTML='';$('verdict').className='verdict';$('verdict').innerHTML=NEED+' The tool needs it to work out what each option could save or earn in each future.';return}
+ const g=gaps(),p=pack(),left=g.map((x,i)=>x-p[i]);
+ g.forEach((x,i)=>{const e=$('og'+i);e.textContent=x<=0?'Surplus '+gbp(-x):'Budget gap '+gbp(x);e.className=x<=0?'hi':'lo'});
+ st.opts.forEach((o,j)=>{ov(o).forEach((v,i)=>{const e=$(`ov${j}-${i}`);if(e)e.textContent=gbp(v)})});
+ $('ofoot').innerHTML=`<tr><td></td><th style="text-align:left">Package total</th>${p.map(x=>`<td>${gbp(x)}</td>`).join('')}<td></td></tr><tr><td></td><th style="text-align:left">Budget gap left after package</th>${left.map(x=>`<td class="${x<=0?'hi':'lo'}">${x<0.05?(x<=-0.05?'Closed: '+gbp(-x)+' surplus':'Closed'):gbp(x)}</td>`).join('')}<td></td></tr>`;
+ const closed=left.filter(x=>x<=0).length;let wi=0;left.forEach((x,i)=>{if(x>left[wi])wi=i});
+ $('verdict').className='verdict'+(closed===S.length?' good':'');
+ $('verdict').innerHTML=!st.opts.some(o=>o.on)?`No options in your package yet. Tick an option below to see how much of the budget gap it closes in each future.`:closed===S.length?`This package of options closes the budget gap in <b>all five futures</b>. Check it doesn't cut more than you need in <b>Open Door</b>.`:`This package of options closes the budget gap in <b>${closed} of ${S.length} futures</b>. Weakest future: <b>${S[wi].n}</b>, with <b>${gbp(left[wi])}</b> still to find.`;
+ st.opts.forEach((o,j)=>{const el=$('wk'+j);if(el){const v=ov(o),wk=weakest(v),same=v.every(x=>Math.abs(x-v[0])<0.05);el.textContent=same?'Same in all':S[wk.w].n;el.className=same?'':'lo'}});}
+$('obody').addEventListener('input',e=>{const t=e.target,j=t.dataset.j;if(j==null)return;const o=st.opts[j];
+ if(t.dataset.f==='on')o.on=t.checked;else if(t.dataset.f==='n')o.n=t.value;else if(t.dataset.f==='p'){const v=parseFloat(t.value);o.p=isNaN(v)?0:v}else if(t.dataset.f==='k'){o.k=t.value;save();drawOpts();return}
+ save();drawFoot();});
+$('obody').addEventListener('change',e=>{if(e.target.dataset.f==='k'){st.opts[e.target.dataset.j].k=e.target.value;save();drawOpts();return}if(e.target.dataset.f==='on'){st.opts[e.target.dataset.j].on=e.target.checked;save();drawFoot()}});
+$('obody').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;st.opts.splice(+d,1);save();drawOpts()});
+$('addOpt').onclick=()=>{st.opts.push({n:'',k:'sc',p:0,on:true});save();drawOpts();$('on-'+(st.opts.length-1)).focus()};
+$('resetOpts').onclick=()=>{st.opts=[];save();drawOpts();$('omsg').textContent='All options removed.'};
+$('starterOpts').onclick=()=>{st.opts=[...starters(),...st.opts.filter(o=>!o.ex)];save();drawOpts();$('omsg').textContent='The suggested options are back, unticked. Your own options are kept.'};
+
+/* step 6 */
+$('signs').innerHTML=S.map(s=>`<fieldset><legend>${s.n}</legend>${s.signs.map((x,i)=>`<label class="chk"><input type="checkbox" id="sg-${s.id}-${i}" data-k="${s.id}-${i}"><span>${x}</span></label>`).join('')}<label class="lb" for="own-${s.id}" style="font-size:15px;margin-top:10px">Your own signs (one per line)</label><textarea id="own-${s.id}" data-own="${s.id}" style="min-height:64px"></textarea></fieldset>`).join('');
+function fillSigns(){S.forEach(s=>{s.signs.forEach((x,i)=>{$(`sg-${s.id}-${i}`).checked=st.signs.includes(s.id+'-'+i)});$('own-'+s.id).value=st.own[s.id]||''});$('review').value=st.review||''}
+$('signs').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st.signs=st.signs.filter(x=>x!==k);if(e.target.checked)st.signs.push(k);save()});
+$('signs').addEventListener('input',e=>{const k=e.target.dataset.own;if(!k)return;st.own[k]=e.target.value;save()});
+$('review').onchange=e=>{st.review=e.target.value;save()};
+
+/* record */
+$('who').oninput=e=>{st.who=e.target.value;save();drawRecord()};
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const gtxt=g=>g<=0?gbp(-g)+' surplus':gbp(g);
+function recData(){const g=gaps(),p=pack(),rk=ranked(),m=st.money;
+ const ticked=[];S.forEach(s=>{s.signs.forEach((x,i)=>{if(st.signs.includes(s.id+'-'+i))ticked.push(`${x} (${s.n})`)});(st.own[s.id]||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>ticked.push(`${x} (${s.n}, your own)`))});
+ return{who:(st.who||'').trim(),date:today(),m,b:base(),g,p,rk,ticked,review:fmtDate(st.review),
+  pk:st.opts.filter(o=>o.on).map(o=>({n:(o.n.trim()||'Unnamed option')+' ('+(OL.find(x=>x[0]===o.k)||OL[0])[1].toLowerCase()+' '+(o.k==='fx'?gbp(+o.p||0):(+o.p||0)+'%')+')',v:ov(o)})),
+  notes:S.filter(s=>(st.notes[s.id]||'').trim()).map(s=>[s.n,st.notes[s.id].trim()]),
+  changed:S.map((s,i)=>Object.keys(s.p).filter(k=>+st.assume[i][k]!==s.p[k]).length)}}
+function drawRecord(){const d=recData();
+ $('rec').innerHTML=`<h3>Budget Futures 2030: my record</h3><p>${d.who?esc(d.who)+', ':''}${d.date}. Version 5.1, 28 December 2026 of the tool. </p>
+ <h3>Step 1: starting point</h3><p>${ready()?`Planned shortfall ${gbp(d.m.gap)}. Income ${gbp(d.b.inc)}, costs ${gbp(d.b.cost)}. ${Math.round(d.m.intl).toLocaleString('en-GB')} international students.`:'Budget plan not filled in yet.'}</p>
+ <h3>Step 3: my view</h3><ul>${F.map((f,r)=>`<li>${f.n}: ${st.view[r]} out of 5</li>`).join('')}</ul><p>Closest future: <b>${d.rk[0].s.n}</b> (${d.rk[0].c}% match).</p>
+ <h3>Step 4: budget gap in each future</h3>${ready()?'':'<p class="small">Fill in step 1 to see these.</p>'}<ul>${ready()?'':'<!--'}${S.map((s,i)=>`<li>${s.n}: ${gtxt(d.g[i])}${d.changed[i]?` (you changed ${d.changed[i]} assumption${d.changed[i]>1?'s':''})`:''}</li>`).join('')}${ready()?'':'-->'}</ul>
+ ${d.notes.length?d.notes.map(([n,t])=>`<p><b>${n}:</b> ${esc(t).replace(/\n/g,'<br>')}</p>`).join(''):''}
+ <h3>Step 5: my package</h3>${d.pk.length&&ready()?`<div class="scroll"><table><thead><tr><th>Option, £m a year</th>${S.map(s=>`<th>${s.n}</th>`).join('')}</tr></thead><tbody>${d.pk.map(o=>`<tr><td>${esc(o.n)}</td>${o.v.map(v=>`<td>${m1(+v)}</td>`).join('')}</tr>`).join('')}<tr><th>Budget gap left</th>${S.map((s,i)=>`<th>${d.g[i]-d.p[i]<=0?'Closed':gbp(d.g[i]-d.p[i])}</th>`).join('')}</tr></tbody></table></div>`:'<p class="small">No options ticked.</p>'}
+ <h3>Step 6: warning signs to watch</h3>${d.ticked.length?`<ul>${d.ticked.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="small">None ticked yet.</p>'}<p>Review date: ${d.review||'not set'}</p>`}
+function recLines(){const d=recData(),L=[];
+ L.push('Budget Futures 2030: my record',(d.who?d.who+', ':'')+d.date+'. Budget Futures 2030 tool, Version 5.1, 28 December 2026.','','STEP 1: STARTING POINT',ready()?`Planned shortfall ${gbp(d.m.gap)}. Income ${gbp(d.b.inc)}, costs ${gbp(d.b.cost)}. ${Math.round(d.m.intl)} international students.`:'Budget plan not filled in yet.','','STEP 3: MY VIEW');
+ F.forEach((f,r)=>L.push(`- ${f.n}: ${st.view[r]} out of 5`));L.push(`Closest future: ${d.rk[0].s.n} (${d.rk[0].c}% match).`,'','STEP 4: BUDGET GAP IN EACH FUTURE');
+ if(!ready())L.push('Fill in step 1 to see these.');else S.forEach((s,i)=>L.push(`- ${s.n}: ${gtxt(d.g[i])}${d.changed[i]?` (${d.changed[i]} assumption(s) changed)`:''}`));
+ d.notes.forEach(([n,t])=>L.push(`Notes on ${n}: ${t}`));
+ L.push('','STEP 5: MY PACKAGE (£m a year in each future)');
+ if(d.pk.length&&ready())d.pk.forEach(o=>L.push(`- ${o.n}: `+S.map((s,i)=>`${s.n} ${m1(+o.v[i])}`).join(', ')));else L.push('No options ticked.');
+ L.push(ready()?'Budget gap left: '+S.map((s,i)=>`${s.n} ${d.g[i]-d.p[i]<=0?'closed':gbp(d.g[i]-d.p[i])}`).join(', '):'','','STEP 6: WARNING SIGNS TO WATCH');
+ if(d.ticked.length)d.ticked.forEach(x=>L.push('- '+x));else L.push('None ticked.');L.push('Review date: '+(d.review||'not set'));return L}
+function oldCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+$('copyRec').onclick=async()=>{const t=recLines().join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=oldCopy(t)}$('rmsg').textContent=ok?'Copied. Paste it into Word, a document or an email.':'Copying is blocked here. Select the record below and copy it instead.'};
+let armed=false;
+$('clear').onclick=()=>{if(!armed){armed=true;$('clear').textContent='Click again to clear everything';$('rmsg').textContent='This clears your numbers, sliders, notes, package and warning signs in this browser.';return}
+ armed=false;$('clear').textContent='Clear all my work';st=fresh();save();$('who').value='';fillMoney();fillSigns();drawAll();drawRecord();$('rmsg').textContent='Cleared. The budget plan is blank again and the suggested options are back, unticked.'};
+
+/* PDF */
+let dl=null;
+function buildPdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ const doc=new J({unit:'pt',format:'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=50;let y=M;
+ const clean=t=>t.replace(/−/g,'-');
+ recLines().forEach((t,k)=>{const head=k===0||/^STEP /.test(t);const size=k===0?17:head?12:10.5;doc.setFont('helvetica',head?'bold':'normal');doc.setFontSize(size);
+  if(!t){y+=6;return}doc.splitTextToSize(clean(t),W-2*M).forEach(line=>{if(y>H-M){doc.addPage();y=M}doc.text(line,M,y);y+=size*1.4})});
+ return doc}
+const FNAME='Budget Futures 2030 - my record.pdf';
+$('pdf').onclick=async()=>{const doc=buildPdf();if(!doc){$('rmsg').textContent='The PDF maker could not load. Use Copy my record instead.';return}
+ if(dl){try{await dl.save({filename:FNAME,data:doc.output('arraybuffer')});$('rmsg').textContent='PDF saved.'}catch(e){$('rmsg').textContent=e&&e.code==='declined'?'Download cancelled.':'The download did not work here. Use Copy my record instead.'}return}
+ try{doc.save(FNAME);$('rmsg').textContent='PDF downloaded. Check your Downloads folder.'}catch(e){$('rmsg').textContent='The download did not work. Use Copy my record instead.'}};
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(x=>{if(x){dl=x;$('pdf').hidden=false}}).catch(()=>{})}
+else{$('pdf').hidden=false}
+
+function drawAll(){drawHome();drawNear();drawTabs();drawStory();drawOpts()}
+function start(d){if(d&&d.money){st={...fresh(),...upgrade5(upgrade(d))}}fillMoney();fillSigns();$('who').value=st.who||'';drawAll();go(location.hash.slice(1)||'home',true)}
+start(null);
+if(hot&&hot.ready)hot.ready(d=>{if(d&&d.money)start(d)});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
